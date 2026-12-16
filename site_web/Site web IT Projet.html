@@ -633,6 +633,38 @@ footer {
 
 }
 
+
+
+/* BOUTIQUE WATERTECH */
+.shop-toolbar {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:20px 0}
+.shop-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.product-card {background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 24px rgba(24,65,44,.06);display:flex;flex-direction:column}
+.product-visual {height:125px;border-radius:12px;background:linear-gradient(135deg,#edf1df,#f8f9f2);display:grid;place-items:center;font-size:58px;margin-bottom:14px}
+.product-card h3 {margin:5px 0}
+.product-card .muted {flex:1}
+.product-price {font-size:1.35rem;font-weight:bold;color:var(--green-dark);margin:12px 0}
+.shop-button {border:0;border-radius:9px;padding:11px 15px;background:var(--green);color:white;font-weight:bold;cursor:pointer}
+.shop-button:hover {background:var(--green-dark)}
+.shop-button.light {background:var(--mint);color:var(--green-dark)}
+.cart-line {display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.cart-line:last-child {border-bottom:0}
+.cart-actions {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qty-button {width:30px;height:30px;border:1px solid var(--line);background:#f8f9f2;border-radius:7px;cursor:pointer}
+.cart-total {font-size:1.5rem;font-weight:bold;color:var(--green-dark);text-align:right;margin-top:18px}
+.payment-layout {display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.terminal {background:#263b2c;color:#eaf5e3;border-radius:20px;padding:22px;text-align:center;max-width:360px;margin:10px auto}
+.terminal-screen {background:#b8d98b;color:#20351e;border-radius:10px;padding:20px 12px;font-family:monospace;margin:14px 0}
+.terminal-keypad {display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:220px;margin:14px auto}
+.terminal-keypad span {background:#52634f;padding:9px;border-radius:6px}
+.payment-choice {display:grid;gap:12px}
+.payment-choice button {padding:15px;border-radius:10px;border:1px solid var(--line);font-weight:bold;cursor:pointer}
+.paypal-button {background:#f1f5ff;color:#123b73}
+.card-button {background:#edf1df;color:var(--green-dark)}
+.demo-note {background:#fff8e7;border:1px solid #ead9a8;border-radius:12px;padding:14px;color:#685323;margin:15px 0}
+.success-mark {font-size:3rem}
+@media(max-width:850px){.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.payment-layout{grid-template-columns:1fr}}
+@media(max-width:560px){.shop-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 
@@ -674,6 +706,10 @@ footer {
 
   <button data-page="simulation">
     ⚙️ Simulation
+  </button>
+
+  <button data-page="boutique">
+    🛒 Boutique
   </button>
 
 </div>
@@ -861,7 +897,7 @@ footer {
 
       <div class="conteneur-image">
 
-        <img src="C:\Users\ordi2510446\OneDrive\Documents\Cours Lycée Curie-Corot\IT\Projet IT\Image/photo.png"
+        <img src="C:\Users\ordi2510446\Documents\GitHub\projet_arrosage_lesenechal_daireaux\site_web\Image/photo.png"
         class="system-image"
 		alt="---"
         width="900"
@@ -900,7 +936,7 @@ footer {
 
       <h2>La carte mentale des 4 systèmes arrosages existants</h2>
 	  
-	  <img src="C:\Users\ordi2510446\OneDrive\Documents\Cours Lycée Curie-Corot\IT\Projet IT\Image/Solution d'arrosage automatique existant.png"
+	  <img src="C:\Users\ordi2510446\Documents\GitHub\projet_arrosage_lesenechal_daireaux\site_web\Image/Solution d'arrosage automatique existant.png"
         class="system-image"
         alt="---"
 		width="1000"
@@ -1260,6 +1296,92 @@ footer {
 
 </div>
 
+
+
+<!-- ================================= -->
+<!-- PAGE : BOUTIQUE -->
+<!-- ================================= -->
+<div class="page" id="boutique">
+  <div class="page-header">
+    <h1>La boutique WaterTech 🛒</h1>
+    <p>Découvrez nos équipements pour créer et améliorer votre système d'arrosage automatique.</p>
+  </div>
+  <div class="container">
+    <div class="demo-note"><strong>Boutique de démonstration :</strong> les produits, le panier et le paiement sont fictifs. Aucun achat réel n'est effectué.</div>
+
+    <div id="shopCatalog">
+      <div class="shop-toolbar">
+        <h2>Nos produits</h2>
+        <button class="shop-button light" onclick="showShopCart()">🛒 Voir mon panier (<span id="cartCount">0</span>)</button>
+      </div>
+      <div class="shop-grid" id="productGrid"></div>
+    </div>
+
+    <div id="shopCart" style="display:none">
+      <div class="shop-toolbar">
+        <h2>Mon panier</h2>
+        <button class="shop-button light" onclick="showShopCatalog()">← Continuer mes achats</button>
+      </div>
+      <div class="card">
+        <div id="cartItems"></div>
+        <div class="cart-total">Total : <span id="cartTotal">0,00 €</span></div>
+        <div class="controls" style="justify-content:flex-end">
+          <button class="shop-button light" onclick="clearCart()">Vider le panier</button>
+          <button class="shop-button" onclick="goToPayment()">Passer au paiement →</button>
+        </div>
+        <p class="muted">Le panier est conservé pendant votre visite sur cette page.</p>
+      </div>
+    </div>
+
+    <div id="shopPayment" style="display:none">
+      <div class="shop-toolbar">
+        <h2>Paiement de démonstration</h2>
+        <button class="shop-button light" onclick="showShopCart()">← Retour au panier</button>
+      </div>
+      <div class="demo-note">Cette étape imite un paiement en ligne. N'entrez aucune véritable information bancaire : aucun champ bancaire n'est demandé et aucun paiement n'est envoyé.</div>
+      <div class="payment-layout">
+        <div class="card">
+          <h3>💳 Terminal de paiement (TPE)</h3>
+          <div class="terminal">
+            <div>WATERTECH • PAIEMENT</div>
+            <div class="terminal-screen">
+              <div>À PAYER</div>
+              <div style="font-size:2rem;font-weight:bold" id="terminalTotal">0,00 €</div>
+              <div>MODE DÉMONSTRATION</div>
+            </div>
+            <div class="terminal-keypad">
+              <span>1</span><span>2</span><span>3</span>
+              <span>4</span><span>5</span><span>6</span>
+              <span>7</span><span>8</span><span>9</span>
+              <span>✕</span><span>0</span><span>✓</span>
+            </div>
+            <small>Aucune carte réelle n'est utilisée</small>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Choisissez votre moyen de paiement</h3>
+          <p class="muted">Cliquez sur un moyen de paiement pour simuler la validation de votre commande.</p>
+          <div class="payment-choice">
+            <button class="paypal-button" onclick="completeDemoOrder('PayPal')">🅿️ Payer avec PayPal (simulation)</button>
+            <button class="card-button" onclick="completeDemoOrder('Carte bancaire')">💳 Payer par carte (simulation)</button>
+          </div>
+          <p class="muted">Les logos et moyens de paiement sont présentés à titre illustratif. Aucun service PayPal ou bancaire n'est connecté.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="shopConfirmation" class="card" style="display:none;text-align:center">
+      <div class="success-mark">✅</div>
+      <h2>Commande validée !</h2>
+      <p>Merci pour votre visite sur la boutique WaterTech.</p>
+      <p><strong>Numéro de commande fictif :</strong> <span id="demoOrderNumber"></span></p>
+      <p><strong>Moyen de paiement simulé :</strong> <span id="demoPaymentMethod"></span></p>
+      <div id="demoOrderSummary"></div>
+      <p class="demo-note">Ceci est uniquement une simulation pour le projet scolaire. Aucune commande réelle n'a été passée et aucun paiement n'a été effectué.</p>
+      <button class="shop-button" onclick="startNewShopVisit()">Retour à la boutique</button>
+    </div>
+  </div>
+</div>
 
 <!-- PIED DE PAGE -->
 
@@ -1663,6 +1785,134 @@ document.querySelectorAll('.system-image').forEach(img => {
   });
 
 });
+
+
+
+/* =================================
+   BOUTIQUE WATERTECH - SIMULATION
+================================= */
+const shopProducts = [
+  {id:1,name:"Capteur d'humidité du sol",description:"Mesure l'humidité de la terre pour savoir quand arroser.",price:6.90,emoji:"🌱"},
+  {id:2,name:"Mini pompe à eau",description:"Permet de faire circuler l'eau depuis le réservoir.",price:9.90,emoji:"💧"},
+  {id:3,name:"Kit de tuyaux",description:"Des tuyaux souples pour distribuer l'eau aux plantes.",price:4.50,emoji:"〰️"},
+  {id:4,name:"Carte Arduino Uno",description:"La carte programmable qui pilote le système.",price:24.90,emoji:"🔌"},
+  {id:5,name:"Écran LCD",description:"Affiche les informations et les mesures du système.",price:8.90,emoji:"📟"},
+  {id:6,name:"Réservoir d'eau",description:"Un petit réservoir pour stocker l'eau d'arrosage.",price:12.50,emoji:"🪣"},
+  {id:7,name:"Relais électronique",description:"Permet de commander la mise en marche de la pompe.",price:3.90,emoji:"⚡"},
+  {id:8,name:"Kit de raccords",description:"Des raccords pour relier les différents tuyaux.",price:5.20,emoji:"🧩"},
+  {id:9,name:"Kit complet WaterTech",description:"Un ensemble fictif pour découvrir l'arrosage automatique.",price:49.90,emoji:"🌿"}
+];
+let shopCart = [];
+
+function euro(amount) {
+  return amount.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+}
+function renderProducts() {
+  const grid = document.getElementById('productGrid');
+  if (!grid) return;
+  grid.innerHTML = shopProducts.map(p => `
+    <article class="product-card">
+      <div class="product-visual">${p.emoji}</div>
+      <h3>${p.name}</h3>
+      <p class="muted">${p.description}</p>
+      <div class="product-price">${euro(p.price)}</div>
+      <button class="shop-button" onclick="addToCart(${p.id})">Ajouter au panier</button>
+    </article>`).join('');
+}
+function addToCart(id) {
+  const found = shopCart.find(item => item.id === id);
+  if (found) found.quantity++;
+  else shopCart.push({id,quantity:1});
+  updateCart();
+}
+function updateCart() {
+  const count = shopCart.reduce((sum,item)=>sum+item.quantity,0);
+  const total = shopCart.reduce((sum,item)=>sum+shopProducts.find(p=>p.id===item.id).price*item.quantity,0);
+  const countEl = document.getElementById('cartCount');
+  if (countEl) countEl.textContent = count;
+  const itemsEl = document.getElementById('cartItems');
+  if (itemsEl) {
+    itemsEl.innerHTML = shopCart.length ? shopCart.map(item => {
+      const p = shopProducts.find(product=>product.id===item.id);
+      return `<div class="cart-line">
+        <div><strong>${p.emoji} ${p.name}</strong><div class="muted">${euro(p.price)} l'unité</div></div>
+        <div class="cart-actions">
+          <button class="qty-button" onclick="changeQuantity(${p.id},-1)" aria-label="Diminuer">−</button>
+          <strong>${item.quantity}</strong>
+          <button class="qty-button" onclick="changeQuantity(${p.id},1)" aria-label="Augmenter">+</button>
+          <strong>${euro(p.price*item.quantity)}</strong>
+          <button class="qty-button" onclick="removeFromCart(${p.id})" aria-label="Supprimer">✕</button>
+        </div>
+      </div>`;
+    }).join('') : '<p>Votre panier est vide. Ajoutez quelques produits pour commencer.</p>';
+  }
+  const totalEl = document.getElementById('cartTotal');
+  if (totalEl) totalEl.textContent = euro(total);
+  const terminalTotal = document.getElementById('terminalTotal');
+  if (terminalTotal) terminalTotal.textContent = euro(total);
+}
+function changeQuantity(id,change) {
+  const item = shopCart.find(p=>p.id===id);
+  if (!item) return;
+  item.quantity += change;
+  if (item.quantity <= 0) shopCart = shopCart.filter(p=>p.id!==id);
+  updateCart();
+}
+function removeFromCart(id) {
+  shopCart = shopCart.filter(p=>p.id!==id);
+  updateCart();
+}
+function clearCart() {
+  shopCart = [];
+  updateCart();
+}
+function hideShopSections() {
+  ['shopCatalog','shopCart','shopPayment','shopConfirmation'].forEach(id=>{
+    document.getElementById(id).style.display='none';
+  });
+}
+function showShopCatalog() {
+  hideShopSections();
+  document.getElementById('shopCatalog').style.display='block';
+}
+function showShopCart() {
+  hideShopSections();
+  document.getElementById('shopCart').style.display='block';
+  updateCart();
+}
+function goToPayment() {
+  if (!shopCart.length) {
+    alert('Votre panier est vide. Ajoutez un produit avant de continuer.');
+    return;
+  }
+  hideShopSections();
+  document.getElementById('shopPayment').style.display='block';
+  updateCart();
+}
+function completeDemoOrder(method) {
+  if (!shopCart.length) return;
+  const total = shopCart.reduce((sum,item)=>sum+shopProducts.find(p=>p.id===item.id).price*item.quantity,0);
+  const orderNumber = 'WT-DEMO-' + Math.floor(100000 + Math.random()*900000);
+  document.getElementById('demoOrderNumber').textContent = orderNumber;
+  document.getElementById('demoPaymentMethod').textContent = method + ' (simulation)';
+  document.getElementById('demoOrderSummary').innerHTML =
+    '<h3>Récapitulatif</h3>' +
+    shopCart.map(item=>{
+      const p=shopProducts.find(product=>product.id===item.id);
+      return `<p>${p.name} × ${item.quantity} — ${euro(p.price*item.quantity)}</p>`;
+    }).join('') +
+    `<p><strong>Total simulé : ${euro(total)}</strong></p>`;
+  hideShopSections();
+  document.getElementById('shopConfirmation').style.display='block';
+  shopCart = [];
+  updateCart();
+}
+function startNewShopVisit() {
+  showShopCatalog();
+  updateCart();
+}
+renderProducts();
+updateCart();
 
 </script>
 
